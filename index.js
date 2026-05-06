@@ -687,38 +687,39 @@ async function scan() {
 }
 
 async function start() {
-  console.log("🤖 Bot CS2 V8 CLEAN Caro Para Barato iniciado");
+  console.log("Bot CS2 V8 CLEAN Caro Para Barato iniciado");
 
   if (!TELEGRAM_BOT_TOKEN && !DISCORD_WEBHOOK_URL) {
-    console.log("❌ Configure pelo menos Telegram ou Discord no .env");
+    console.log("Configure pelo menos Telegram ou Discord no .env");
     return;
   }
 
   if (TELEGRAM_BOT_TOKEN) {
-    console.log("🔐 Token Telegram carregado:", TELEGRAM_BOT_TOKEN.slice(0, 12) + "...");
-    console.log("💬 Chat ID carregado:", TELEGRAM_CHAT_ID);
+    console.log("Telegram configurado.");
+    if (TELEGRAM_CHAT_ID) {
+      console.log("Chat ID configurado.");
+    }
     await telegramGetMe();
   }
 
   if (DISCORD_WEBHOOK_URL) {
-    console.log("🔗 Discord webhook carregado:", DISCORD_WEBHOOK_URL.slice(0, 45) + "...");
-    // await sendDiscord("✅ Bot CS2 V8 CLEAN conectado. Busca do mais caro para o mais barato ativada.");
+    console.log("Discord configurado.");
   }
 
   await sendTelegram(
-    `✅ Bot CS2 V8 CLEAN conectado.\\nPaginação: ${STEAM_PAGES_TO_SCAN} páginas distribuídas em ${SCAN_INTERVAL_MINUTES} minutos.`,
-    [[{ text: "🛒 Abrir Mercado CS2", url: "https://steamcommunity.com/market/search?appid=730" }]]
+    `Bot CS2 V8 CLEAN conectado.\\nPaginacao: ${STEAM_PAGES_TO_SCAN} paginas distribuidas em ${SCAN_INTERVAL_MINUTES} minutos.`
+    ,[[{ text: "Abrir Mercado CS2", url: "https://steamcommunity.com/market/search?appid=730" }]]
   );
 
   cron.schedule(`*/${SCAN_INTERVAL_MINUTES} * * * *`, async () => {
-    console.log(`⏰ Agendamento disparado em ${nowBR()}`);
+    console.log(`Agendamento disparado em ${nowBR()}`);
     await scan();
   });
 
-  console.log(`⏰ Agendado para rodar a cada ${SCAN_INTERVAL_MINUTES} minutos`);
+  console.log(`Agendado para rodar a cada ${SCAN_INTERVAL_MINUTES} minutos`);
 
   if (RUN_SCAN_ON_START) await scan();
-  else console.log("⏳ RUN_SCAN_ON_START=false: aguardando próximo agendamento.");
+  else console.log("RUN_SCAN_ON_START=false: aguardando proximo agendamento.");
 }
 
 start();

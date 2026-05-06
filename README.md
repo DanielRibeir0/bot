@@ -1,43 +1,50 @@
-# CS2 Alert Bot V8 CLEAN - Sem profit fake
+# CS2 Alert Bot
 
-Essa versão mantém o alerta imediato, mas adiciona validação anti falso-positivo antes de avisar.
+Bot em Node.js para buscar oportunidades no mercado da Steam de CS2 e enviar alertas imediatos para Telegram e/ou Discord.
 
-## O que mudou na V8 CLEAN
+## O que o bot faz
 
-- Valida o anúncio real ativo no endpoint de listings da Steam antes de alertar.
-- Compara o preço do scan, o preço overview e o menor listing real.
-- Ignora preço fantasma quando o preço não bate com o anúncio real.
-- Bloqueia descontos absurdos, tipo 70% abaixo da média, que geralmente são bug/outlier.
-- Usa o preço real ativo como preço de compra quando confirmado.
-- Mantém Telegram/Discord enviando na hora, sem esperar terminar o scan.
-- Evita lista duplicada no final.
+- Escaneia o market da Steam em paginas configuraveis.
+- Compara menor preco, mediana e volume do item.
+- Pode validar o listing real para reduzir falso positivo.
+- Envia alerta assim que encontra uma oportunidade, sem esperar o scan terminar.
 
-## Instalar
+## Requisitos
+
+- Node.js 18+ recomendado
+- Configuracao de Telegram e/ou Discord para receber alertas
+
+## Instalacao
 
 ```bash
 npm install
-npm start
-```
-
-## Configuração
-
-Copie `.env.example` para `.env`:
-
-```bash
 copy .env.example .env
 ```
 
-Depois edite o `.env` com seus tokens.
+Depois preencha o arquivo `.env` com seus dados.
 
-## Filtros importantes
+## Uso
+
+```bash
+npm start
+```
+
+## Variaveis principais
 
 ```env
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+DISCORD_WEBHOOK_URL=
+SCAN_INTERVAL_MINUTES=5
+STEAM_PAGES_TO_SCAN=10
 VALIDATE_REAL_LISTING=true
 PRICE_MISMATCH_TOLERANCE_PERCENT=3
 MAX_BELOW_AVERAGE_PERCENT=35
-MAX_MEDIAN_TO_LOWEST_RATIO=1.60
 MIN_ACTIVE_LISTINGS=2
-MIN_STEAM_VOLUME=10
 ```
 
-Se aparecer no console `V8 ignorou falso positivo`, significa que o bot encontrou algo suspeito, mas não enviou alerta porque o preço não era confiável.
+## Observacoes
+
+- O arquivo `.env` nao deve ser publicado.
+- O diretorio `node_modules/` nao precisa ser versionado.
+- Se o repositorio ja foi publicado com credenciais reais, troque os tokens antes de reutilizar o projeto.
