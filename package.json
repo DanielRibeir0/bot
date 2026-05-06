@@ -1,0 +1,14 @@
+{
+  "name": "cs2-alert-bot-v7-immediate",
+  "version": "7.0.0",
+  "description": "Bot CS2 com alerta imediato durante o scan",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3"
+  }
+}
